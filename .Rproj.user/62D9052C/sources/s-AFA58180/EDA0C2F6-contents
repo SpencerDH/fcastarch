@@ -1,0 +1,417 @@
+---
+title: "Forecasting Architecture - 05/25/2018"
+author: "Spencer D. Hall"
+date: "5/25/2018"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r, include=FALSE, echo=FALSE}
+
+library(fpp)
+library(magrittr)
+library(dplyr)
+library(ggplot2)
+library(reshape)
+library(devtools)
+source("~/Desktop/RCode/DrakeLab/Analogs/updated_general_functions.R")
+
+```
+
+```{r, echo=FALSE}
+
+# Getting data from Downloads
+data <- read.csv("~/Downloads/FluViewPhase2Data/ILINet.csv")
+
+# Selecting 2005 / 2006 influenza season
+sub_data <- filter(data, (YEAR == 2005 & WEEK >= 40) | (YEAR == 2006 & WEEK <= 12))
+season <- sub_data$ILITOTAL
+
+# Model names for baseline
+model_names <- c("auto.arima", "meanf", "rwf", "snaive")
+
+```
+
+```{r, include=FALSE, echo=FALSE}
+
+# Multiple plot function
+#
+# ggplot objects can be passed in ..., or to plotlist (as a list of ggplot objects)
+# - cols:   Number of columns in layout
+# - layout: A matrix specifying the layout. If present, 'cols' is ignored.
+#
+# If the layout is something like matrix(c(1,2,3,3), nrow=2, byrow=TRUE),
+# then plot 1 will go in the upper left, 2 will go in the upper right, and
+# 3 will go all the way across the bottom.
+#
+multiplot <- function(..., plotlist=NULL, file, cols=1, layout=NULL) {
+  library(grid)
+
+  # Make a list from the ... arguments and plotlist
+  plots <- c(list(...), plotlist)
+
+  numPlots = length(plots)
+
+  # If layout is NULL, then use 'cols' to determine layout
+  if (is.null(layout)) {
+    # Make the panel
+    # ncol: Number of columns of plots
+    # nrow: Number of rows needed, calculated from # of cols
+    layout <- matrix(seq(1, cols * ceiling(numPlots/cols)),
+                    ncol = cols, nrow = ceiling(numPlots/cols))
+  }
+
+ if (numPlots==1) {
+    print(plots[[1]])
+
+  } else {
+    # Set up the page
+    grid.newpage()
+    pushViewport(viewport(layout = grid.layout(nrow(layout), ncol(layout))))
+
+    # Make each plot, in the correct location
+    for (i in 1:numPlots) {
+      # Get the i,j matrix positions of the regions that contain this subplot
+      matchidx <- as.data.frame(which(layout == i, arr.ind = TRUE))
+
+      print(plots[[i]], vp = viewport(layout.pos.row = matchidx$row,
+                                      layout.pos.col = matchidx$col))
+    }
+  }
+}
+
+```
+
+## General Objectives
+
+### Brief Historical Overview
+
+The purpose of the forecasting architecture is to provide the CEID with a broad selection of models that can be used for evaluating disease outbreaks. There are three primary objectives in the architecture:
+
+1. Have a wide selection of models from which to choose, including both more traditional time-series models (e.g., ARIMA) and newer methods such as method of analogs, Facebook's Prophet algorithm, recurrent neural networks, etc.
+
+2. Have a model-agnostic function that can fit any of the models we choose to use from a centralized and user-friendly control function, analogous to how complex statistical models can be fit in R with simple-to-use functions like glm(). This is intended to make it easier for members of the CEID who are less familiar with the details of forecasting to do useful work in that field.
+
+3. Provide several error metric functions with which to evaluate our models.
+
+To date, the bulk of my work has focused on the third item. The three main error metric functions which I've written are predict_and_plot(), predict_with_noise(), and ts_cv(). Each of the three is described in detail in the relevant sections of this document.
+
+The second objective has already been met and was simple to implement. The function general_fit() is able to fit any time-series model that can be expressed as an R function. Nothing substantive needs to be added to the function's content; any future edits will focus upon streamlining the code into a more standardized and better-documented format.
+
+The first objective does not have a definite terminus; that is, we have not yet devised a clear end goal at which to aim in collecting potentially useful models. Adding models to our available list is something that can continue indefinitely, and doing so requires relatively little effort and time. (As a case in point, adding the functionality to connect general_fit() with the Python recurrent neural networks software took only somewhere in the neighborhood of 5 hours, and that was with adjusting code in another language and updating the existing architecture in R. A more standard time frame for ensuring that a model works well with the architecture is less than an hour.) To date, I have mostly focused on the standard time-series models mentioned above. Adding newer models that outperform these is one of the most important steps going forward.
+
+### Summary of Report
+
+The actual number of available models, when multiplied by the number of customizable features in each error metric function, further multiplied by the number of ways of customizing the models themselves, would give rise to a prohibitively long report if even a quarter of the available options were employed. I have intentionally refrained from trying to incorporate every single model we've examined in the past, and have restricted each error metric to a pre-determined set of parameters. The purpose of the report has been to give a *general* overview of what we currently have at our disposal, and interested users can easily modify the available R code to try different options for the error functions, or new models.
+
+In this report, I am comparing a recurrent neural network model (untuned) with one dense layer and one long-short-term memory (LSTM) layer with four baseline models from Robert Hyndman's fpp package: auto.arima(), meanf(), rwf(), and snaive(). These models, in turn, correspond to the standard ARIMA model (parameters are determined automatically by the function), the mean forecast for an iid model applied to the response variable, a random walk forecast, and an ARIMA(0,0,0)(0,1,0)m model where m is the seasonal period. The data is the 2005 / 2006 influenza season from the CDC's influenza forecasting challenge dataset.
+ 
+### Going Forward
+
+Given that we already possess the functionality needed to enable CEID users to fit virtually any kind of model through general_fit(), I strongly recommend that we devise some clear benchmarks of progress with the forecasting architecture. Adding new error metrics and new models can be done indefinitely, but merely adding new functionality at regular intervals will not necessarily benefit the Center unless a clear plan exists for using the architecture (in its current and future iterations) for publishable research. It is important that we determine what our next three or four immediate steps in the development of the package are.
+
+## Plot of Data
+
+Below, I have plotted the 2005 / 2006 influenza data from the CDC competition dataset. The season peaked around late February, after experiencing a brief decline. The general pattern of displaying local maxima and then declines before achieving another local maximum that may be greater than the one observed before is common in flu seasons, and generally occurs in January to February.
+
+```{r}
+
+seasonal_df <- data.frame(season = season, time = 1:length(season))
+ggplot(data = seasonal_df, aes(x = time, y = season)) +
+  geom_point() +
+  geom_line(colour = "blue") +
+  xlab("Time") +
+  ylab("ILI Cases") +
+  ggtitle("2005 / 2006 Influenza Season ILINet Data")
+
+
+```
+
+
+## Baseline Models
+
+### predict_and_plot() 
+
+Before actually performing any modeling, it is often helpful to obtain a basic view of the data and its structure. The most obvious such “basic view,” of course, is simply a plot of the time series itself across the given interval. This is useful, but because the entire functionality needed to produce such a plot is given in simple form in Hadley Wickham’s ggplot2 package, including a separate wrapper function to perform this visualization in our architecture would be superfluous.
+
+However, a more advanced visualization that can be useful is to see how well a certain model performs when fitted on the same dataset repeatedly over a given interval of time. The ideal for a good model is that its performance in predicting a given point in time will improve as it trains on more data closer to the predicted time. The purpose of predict_and_plot() is to give us a way to measure, using mean absolute error, the performance of a given model in predicting the influenza count at a particular point in time as the model trains on more and more data closer to the predicted time point.
+
+The function loops over the “week vector” (the number of weeks ahead that the point should be predicted; so 1:12 would mean predicting 12 weeks ahead, then 11 weeks, ahead, and so on, to 1 week ahead) and obtain the mean absolute error, along with the 95% confidence interval for the prediction, for each week ahead that the point is predicted. It then plots the mean absolute error per week, going in chronological order from the largest value of the week vector (which represents predicting the largest number of weeks out) all the way to the smallest, so that the movement across the graph from left to right represents the movement through time. If the user specifies that the confidence interval should be included, confidence bars are included around the points which represent the 95% confidence interval for the mean absolute error at that point. If the confidence interval is not specified, the plot is returned with the points alone.
+
+The meanf model performs the worst on this metric, with a much higher average error than the other models. The other three baseline models perform similarly to one another, and not well. After an initial decline in error, the performance seems to vary almost randomly to the end of the dataset.
+
+```{r, echo=FALSE}
+
+plots_list <- list()
+
+fit_pred_plot <- function(model_name) {
+  if (model_name == "auto.arima") {
+    p_and_p <- predict_and_plot(pi_vec = season, model_type = model_name,
+                              k = 8, with_bar = FALSE)
+  }
+  else {
+    p_and_p <- predict_and_plot(pi_vec = season, model_type = model_name,
+                              k = 8, with_bar = FALSE, "h = 25")
+  }
+  p_and_p <- p_and_p + ggtitle(model_name) +
+    theme(plot.title = element_text(hjust = 0.5))
+  return(p_and_p)
+}
+
+for (i in 1:length(model_names)) {
+  plots_list[[i]] <- fit_pred_plot(model_names[i])
+}
+
+multiplot(plots_list[[1]], plots_list[[2]],
+          plots_list[[3]], plots_list[[4]], cols = 2)
+
+```
+
+### predict_with_noise()
+
+predict_with_noise() is designed to simulate the forecasting process in online mode by predicting one step ahead at a time with artificial noise added, with the real data plotted for comparison. When the time-series model allows for the calculation of 95% confidence intervals (and not all do), these intervals are plotted as a gray band around the predicted vector of values for comparison with the real data. Ideally, if a model performs well, its noisy prediction should stay relatively close to the real data, and certainly the real data should fall within the 95% confidence band most of the time.
+
+As can be seen below, the auto.arima() function performs moderately well, though hardly as well as would be ideal, given that it frequently misses the real data. The other three baseline functions perform quite poorly, giving an almost constant prediction for each time-step. These functions did produce 95% confidence bands, but they were so close to the actual predictions that they are invisible in these plots, given the scale of the numbers involved.
+
+
+```{r, echo=FALSE}
+
+plots_list <- list()
+
+fit_plot <- function(model_name) {
+  if (model_name == "auto.arima") {
+    p <- predict_with_noise(pi_vec = season, model_type = model_name,
+                                  steps_ahead = 6, sigma = 2, seed = 1995)
+  }
+  else {
+    p <- predict_with_noise(pi_vec = season, model_type = model_name,
+                                  steps_ahead = 6, sigma = 2, seed = 1995,
+                                  "h = 25")
+  }
+  p <- p + ggtitle(model_name) +
+    theme(plot.title = element_text(hjust = 0.5))
+  return(p)
+}
+
+for (i in 1:length(model_names)) {
+  plots_list[[i]] <- fit_plot(model_names[i])
+}
+
+multiplot(plots_list[[1]], plots_list[[2]], layout = matrix(c(1, 2), nrow = 2))
+
+multiplot(plots_list[[3]], plots_list[[4]], layout = matrix(c(1, 2), nrow = 2))
+
+```
+
+### ts_cv()
+
+Rolling cross-validation was proposed by Robert Hyndman as a time-series analogue to the standard cross-validation used in machine learning models for non-temporal data. Direct application of standard cross-validation to time-series data is impossible because of the temporal dependency between the data points, but rolling cross-validation solves this problem by retaining the dependency while mimicking the standard method's use of repeatedly training and testing on new data.
+
+The basic form of rolling cross-validation is to train a model on one section of time-series data and test on some user-chosen number of points in the real data which immediately follow the training set. The updated cross-validation function I have written allows the user to combine several choices for how cross-validation is carried out. The user can choose whether the training set is defined as a moving set of fixed size (i.e., one that is always k points long, but with the first point moving ahead in the data on each iteration, so that the first point is point 1 on the first iteration, point 2 on the second, etc.) or as an expanding set that always begins at the same origin in the time-series data but includes more and more of the data on each cross-validation iteration. If the expanding option is chosen, the user can specify whether the training set always expands by the same number of points, or whether it expands by an increasing or decreasing number of points each time. The residuals from the rolling cross-validation predictions are then plotted.
+
+The four models performed roughly equivalently on this metric. The residuals have some spread but show a marked temporal dependency, indicating that there is time-dependent variation in the data which the models fail to capture fully.
+
+
+```{r}
+
+plots_list <- list()
+
+pred_values <- vector()
+fit_plot <- function(model_name) {
+  if (model_name == "auto.arima") {
+    pred_values <- vector()
+    .GlobalEnv$res <- vector()
+    p <- ts_cv(pi_vec = season, train_length = 10, model_type = model_name,
+                  k = 1, type = "exp_fixed_k", change_by = NULL,
+                  type_transform = "none")
+  }
+  else {
+    pred_values <- vector()
+    .GlobalEnv$res <- vector()
+    p <- ts_cv(pi_vec = season, train_length = 10, model_type = model_name,
+                  k = 1, type = "exp_fixed_k", change_by = NULL,
+                  type_transform = "none", "h = 1")
+  }
+  p <- p + ggtitle(model_name) +
+    theme(plot.title = element_text(hjust = 0.5))
+  return(p)
+}
+
+for (i in 1:length(model_names)) {
+  plots_list[[i]] <- fit_plot(model_names[i])
+}
+
+multiplot(plots_list[[1]], plots_list[[2]], layout = matrix(c(1, 2), nrow = 2))
+
+multiplot(plots_list[[3]], plots_list[[4]], layout = matrix(c(1, 2), nrow = 2))
+
+
+```
+
+## Recurrent Neural Networks
+
+Below, I have fitted an untuned recurrent neural network model. I note briefly its performance on each of the three error metric functions used above on the baseline models.
+
+predict_and_plot(): The RNN model clearly outperforms the rwf, snaive, and ARIMA baseline models, and performs similarly to the meanf model. 
+
+predict_with_noise(): The RNN model performs about as well as the three non-ARIMA baseline models by this metric, which is to say, quite poorly. The prediction is almost a vector of constants, and falls far below the real data.
+
+
+```{r}
+
+cwd <- "~/Desktop/RCode/DrakeLab/Python_R_Crossover"
+fit_rnn <- function(train, pred_ahead) {
+  pred_ahead <- pred_ahead + 1
+  write(x = as.character(train), file = paste(cwd, "train_set.txt", sep = "/"))
+  system("~/anaconda/bin/python ~/Desktop/RCode/DrakeLab/Python_R_Crossover/Python_Side.py")
+  output <- scan(file = paste(cwd, "output.txt", sep = "/")) %>%
+    as.numeric(.)
+  return(output)
+}
+
+diff_season <- log(season)
+
+pp_rnn <- predict_and_plot(pi_vec = diff_season, model_type = "fit_rnn",
+                           k = 8, with_bar = FALSE,
+                           "pred_ahead = 1")
+
+pp_noise <- predict_with_noise(pi_vec = diff_season, model_type = "fit_rnn",
+                               steps_ahead = 3, sigma = 2,
+                               seed = 1995,
+                               "pred_ahead = 1")
+
+pred_values <- vector()
+pp_cv <- ts_cv(pi_vec = diff_season, train_length = 10, model_type = "fit_rnn",
+               k = 10, type = "exp_fixed_k", change_by = NULL, type_transform = "none",
+               "pred_ahead = 1")
+
+plot(pp_rnn)
+
+plot(pp_noise)
+
+plot(pp_cv)
+
+
+```
+
+Training with more data.
+
+```{r}
+
+ptm <- proc.time()
+start <- which(data$YEAR == 2001 & data$WEEK == 40)
+end <- which(data$YEAR == 2008 & data$WEEK == 50)
+
+train <- data$ILITOTAL[start:end]
+
+predictions <- vector()
+for (i in 1:15) {
+  print(length(train))
+  model <- fit_rnn(train = train, pred_ahead = 15)
+  predictions <- c(predictions, model)
+  end <- end + 1
+  train <- data$ILITOTAL[start:end]
+}
+proc.time() - ptm
+
+ptm <- proc.time()
+# load("~/Desktop/RCode/DrakeLab/neural_net_agg.Rdata")
+for (j in 21:29) {
+  start <- which(data$YEAR == 2001 & data$WEEK == 40)
+  end <- which(data$YEAR == 2008 & data$WEEK == 50)
+  
+  train <- data$ILITOTAL[start:end]
+  
+  predictions <- vector()
+  for (i in 1:15) {
+    print(length(train))
+    model <- fit_rnn(train = train, pred_ahead = 15)
+    predictions <- c(predictions, model)
+    end <- end + 1
+    train <- data$ILITOTAL[start:end]
+  }
+  pred_list[[j]] <- predictions
+}
+proc.time() - ptm
+
+# save(pred_list, file = "/Users/spencerhall/Desktop/RCode/DrakeLab/neural_net_agg.Rdata")
+
+# 10.5 hours - night of 6/19/2018, with 1.5 hours I was actually doing something
+# for this morning.
+
+
+# pred1 <- predictions
+
+# Need to fill up 15 hours' worth to be safe.
+# replicate() is not working. It needs to fill up at least 20 hours.
+
+```
+
+
+
+## SIR Forecasting
+
+This is a short demonstration of how we could run and plot an SIR model in the architecture. The function is drawn from a demonstration by Dr. Aidan Findlater (link below).
+
+The primary thing to note on SIR and other similar models is that they do not generate their predictions in the same way as the other models tried in the architecture do - that is, they do not function by fitting on training data and generating predictions. Instead, they calculate predicted infected values (which correspond to case values used by the other models) from an initial set of parameters and state-space values for proportions of susceptibles, infected, and recovered.
+
+That being the case, it is not clear that the SIR models will be able to work with the error metric functions in the forecasting architecture, as all of them assume models that can be trained repeatedly on multiple training sets. That does not mean that we cannot use SIR models as part of our forecasting projects, only that they will not be usable with the architecture's functions because of their model-fitting method.
+
+http://rstudio-pubs-static.s3.amazonaws.com/6852_c59c5a2e8ea3456abbeb017185de603e.html
+
+```{r}
+
+## Load deSolve package
+library(deSolve)
+
+## Create an SIR function
+sir <- function(time, state, parameters) {
+
+  with(as.list(c(state, parameters)), {
+
+    dS <- -beta * S * I
+    dI <-  beta * S * I - gamma * I
+    dR <-                 gamma * I
+
+    return(list(c(dS, dI, dR)))
+  })
+}
+
+# Setting parameters
+greek_params <- c(beta = 1.4, gamma = 0.15)
+times <- seq(0, 25, 1)
+state_params <- c(S = 0.999, I = 1 - 0.9991, R = 0.0001)
+
+# Solve equation
+output <- ode(y = state_params, times = times, func = sir, parms = greek_params) %>%
+  as.data.frame(.)
+
+# Plot the output
+transform_output <- melt(output, id = "time")
+ggplot(data = transform_output, aes(x = time, y = value, colour = variable)) +
+  geom_line() +
+  scale_colour_manual(values = c("green", "blue", "red"),
+                      name = "Series", breaks = c("S", "I", "R"),
+                      labels = c("S", "I", "R")) +
+  xlab("Time") +
+  ylab("Cases") +
+  ggtitle("Sample SIR Plot")
+
+
+```
+
+## General Notes
+
+In past testing, the RNN model performed very well on influenza data. However, the training for these predictions was often over dozens, if not hundreds, of time-steps. The challenge in this scenario is to produce good predictions with relatively little *current* data when predicting in the online format. This does not necessarily exclude having trained the model extensively on the data from past flu seasons. To attempt to improve the performance of the RNN model, my next objective is to train it on three years' worth of past data before fitting it on the 2005 / 2006 season and determine whether this improves its performance.
+
+
+
+
+
+
+
+
+

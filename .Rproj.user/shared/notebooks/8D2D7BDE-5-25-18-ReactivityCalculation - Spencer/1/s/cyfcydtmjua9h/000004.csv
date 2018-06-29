@@ -1,0 +1,4 @@
+"0","```r
+plot(Iresidualserad[,1]~times)
+for(i in 2:nsims) lines(Iresidualserad[,i]~times, type='l',col='gray')
+```"

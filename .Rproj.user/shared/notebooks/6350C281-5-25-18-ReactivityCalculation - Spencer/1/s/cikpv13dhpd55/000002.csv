@@ -1,0 +1,10 @@
+"0","```r
+#reactivity matrix - emergence
+stat.stat.emer <- matrix(NaN, ncol=nsims, nrow=length.series)
+for(i in 1:nsims){
+  series<-cbind(Sresiduals.stat.emer[,i], Iresiduals.stat.emer[,i])
+  for(j in window.size:length.series){
+    stat.stat.emer[j,i] <- reactivity.fn.changing(series[(j - window.size + 1):j,]) #reactivity
+  }
+}
+```"

@@ -1,0 +1,9 @@
+"0","```r
+stat.erad <- matrix(NaN, ncol=nsims, nrow=length.series)
+for(i in 1:nsims){
+  series<-cbind(Sresidualserad[,i], Iresidualserad[,i])
+  for(j in window.size:length.series){
+    stat.erad[j,i] <- reactivity.fn.changing(series[(j - window.size + 1):j,]) #reactivity
+  }
+}
+```"

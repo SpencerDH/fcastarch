@@ -1,0 +1,5 @@
+"0","# Initialize parameters
+series <- emer_sims50_pertussis$alt
+"
+"2","Error: object 'emer_sims50_pertussis' not found
+"

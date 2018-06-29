@@ -1,0 +1,48 @@
+"0","```r
+reactivity.fn.changing<-function(Xt){
+  
+  ##Function to calculate the reactivity of a Gaussian smoothed time series#####
+  ###The log of susceptible and infectious time series is smoothed using a Gaussian kernel (ksmooth function)
+  #Arguments: Xt - smoothed susceptible and infectious time series
+  ##Returns the reactivity of the time series
+  
+  require(vars)
+  
+  Yt1<-Xt[,1]
+  Yt2<-Xt[,2]
+  
+###Estimate VAR model - get Ahat and calculate reactivity###
+  
+  Yt<-ts(matrix(c(Yt1,Yt2), ncol=2))
+  
+  ####fit the VAR model to the time series
+  ####the time series must be log of the original time series, already Gaussian smoothed.
+  
+  
+  model<-VAR(Yt, p=1,type='none')
+  
+  a11<-coef(model)$Series.1[1,1]
+  
+  a12<-coef(model)$Series.1[2,1]
+  
+  a21<-coef(model)$Series.2[1,1]
+  
+  a22<-coef(model)$Series.2[2,1]
+  
+  # a11<-coef(model)$y1[1,1]
+  
+  # a12<-coef(model)$y1[2,1]
+  
+  #a21<-coef(model)$y2[1,1]
+  
+  #a22<-coef(model)$y2[2,1]
+  
+  Ahat<-matrix(c(a11, a21, a12, a22), ncol=2)
+  
+  #reactivity = log(sigma1 (Ahat)), sigma1= largest spectral norm of A, largest singular value of A
+  
+  #svd(matrix)$d returns the singular values obtained from singular value decomposition
+  
+  reactivity<-log(max(svd(Ahat)$d))
+}
+```"

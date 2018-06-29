@@ -1,0 +1,3 @@
+train <- ts(sample(15:40, replace = TRUE, size = 15)) [A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K)
+bash: syntax error near unexpected token `('
+]0;~/fcastarchSpencers-MacBook-Pro:fcastarch spencerhall$ 

@@ -1,0 +1,8 @@
+"0","```r
+plot(stat.erad[,1]~times, ylim=c(min(stat.erad, na.rm=TRUE), max(stat.erad, na.rm=TRUE)))
+for(i in 2:3) lines(stat.erad[,i]~times, type='l',col='gray')
+```"
+"0","```r
+med.reactivity.erad<-apply(stat.erad, 1, median)
+lines(med.reactivity.erad~times, col=2, type='l')
+```"

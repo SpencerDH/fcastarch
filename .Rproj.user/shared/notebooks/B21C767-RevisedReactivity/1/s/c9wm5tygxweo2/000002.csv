@@ -1,0 +1,6 @@
+"0","plot(stat.emer[,1]~times, ylim=c(min(stat.emer, na.rm=TRUE), max(stat.emer, na.rm=TRUE)))
+"
+"2","no non-missing arguments to min; returning Inf"
+"2","no non-missing arguments to max; returning -Inf"
+"2","Error in plot.window(...) : need finite 'ylim' values
+"

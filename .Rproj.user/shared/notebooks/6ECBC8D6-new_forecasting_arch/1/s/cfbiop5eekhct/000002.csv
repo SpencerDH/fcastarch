@@ -1,0 +1,410 @@
+"0","diff_season <- log(season)
+pp_rnn <- predict_and_plot(pi_vec = diff_season, model_type = ""fit_rnn"",
+                           k = 8, with_bar = FALSE,
+                           ""pred_ahead = 1"")
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778]
+Length of train
+8
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these"
+"2"," are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197]
+Length of train
+9
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172]
+Length of train
+10
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592]
+Length of train
+11
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948]
+Length of train
+12
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837]
+Length of train
+13
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837  9.02869858]
+Length of train
+14
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8.97233696]
+Length of train
+15
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8.97233696  8.9692874 "
+"1","]
+Length of train
+16
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8."
+"1","97233696  8.9692874   9.11756697]
+Length of train
+17
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.0872"
+"1","6837  9.02869858  8.97233696  8.9692874   9.11756697  9.16440114]
+Length of train
+18
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592 "
+"1"," 9.05683948
+  9.08726837  9.02869858  8.97233696  8.9692874   9.11756697  9.16440114
+  9.25215387]
+Length of train
+19
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959', '9.32598779550214']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.7"
+"1","5951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8.97233696  8.9692874   9.11756697  9.16440114
+  9.25215387  9.3259878 ]
+Length of train
+20
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959', '9.32598779550214', '9.38437770918244']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678"
+"1","778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8.97233696  8.9692874   9.11756697  9.16440114
+  9.25215387  9.3259878   9.38437771]
+Length of train
+21
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959', '9.32598779550214', '9.38437770918244', '9.33635609255904']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+ "
+"1"," 8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8.97233696  8.9692874   9.11756697  9.16440114
+  9.25215387  9.3259878   9.38437771  9.33635609]
+Length of train
+22
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959', '9.32598779550214', '9.38437770918244', '9.33635609255904', '9.32910070769702']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51"
+"1","819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8.97233696  8.9692874   9.11756697  9.16440114
+  9.25215387  9.3259878   9.38437771  9.33635609  9.32910071]
+Length of train
+23
+"
+"2","Read 1 item
+"
+"0","pp_noise <- predict_with_noise(pi_vec = diff_season, model_type = ""fit_rnn"","
+"0","                               steps_ahead = 3, sigma = 2,"
+"0","                               seed = 1995,"
+"0","                               ""pred_ahead = 1"")"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959', '9.32598779550214', '9.38437770918244', '9.33635609255904']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+ "
+"1"," 8.57092351  8.47678778  8.69383197  8.75951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8.97233696  8.9692874   9.11756697  9.16440114
+  9.25215387  9.3259878   9.38437771  9.33635609]
+Length of train
+22
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959', '9.32598779550214', '9.38437770918244', '9.33635609255904', '17.8259261218731']
+[  8.18479265   8.18367658   8.32409376   8.35420356  "
+"1"," 8.51819269
+   8.52476446   8.57092351   8.47678778   8.69383197   8.75951172
+   8.94858592   9.05683948   9.08726837   9.02869858   8.97233696
+   8.9692874    9.11756697   9.16440114   9.25215387   9.3259878
+   9.38437771   9.33635609  17.82592612]
+Length of train
+23
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959', '9.32598779550214', '9.38437770918244', '9.33635609255904', '17.8259261218731', '6.56515611870432']
+[  8.18479265   8.18367658   8.324"
+"1","09376   8.35420356   8.51819269
+   8.52476446   8.57092351   8.47678778   8.69383197   8.75951172
+   8.94858592   9.05683948   9.08726837   9.02869858   8.97233696
+   8.9692874    9.11756697   9.16440114   9.25215387   9.3259878
+   9.38437771   9.33635609  17.82592612   6.56515612]
+Length of train
+24
+"
+"2","Read 1 item
+"
+"0","pred_values <- vector()"
+"0","pp_cv <- ts_cv(pi_vec = diff_season, train_length = 10, model_type = ""fit_rnn"","
+"0","               k = 10, type = ""exp_fixed_k"", change_by = NULL, type_transform = ""none"","
+"0","               ""pred_ahead = 1"")"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.75951172]
+Length of train
+10
+"
+"2","Read 1 item
+"
+"2","Using TensorFlow backend.
+"
+"2","W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.1 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use SSE4.2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX instructions, but "
+"2","these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use AVX2 instructions, but these are available on your machine and could speed up CPU computations.
+W tensorflow/core/platform/cpu_feature_guard.cc:45] The TensorFlow library wasn't compiled to use FMA instructions, but these are available on your machine and could speed up CPU computations.
+"
+"1","['8.18479265416508', '8.18367658262066', '8.3240937614504', '8.35420356292178', '8.51819269174932', '8.52476445691256', '8.5709235138372', '8.4767877767812', '8.69383196507469', '8.75951172211649', '8.94858592153432', '9.05683948099042', '9.08726837438619', '9.02869858408699', '8.97233695775495', '8.96928740011841', '9.11756697182383', '9.16440114003474', '9.25215387478959', '9.32598779550214']
+[ 8.18479265  8.18367658  8.32409376  8.35420356  8.51819269  8.52476446
+  8.57092351  8.47678778  8.69383197  8.7"
+"1","5951172  8.94858592  9.05683948
+  9.08726837  9.02869858  8.97233696  8.9692874   9.11756697  9.16440114
+  9.25215387  9.3259878 ]
+Length of train
+20
+"
+"2","Read 1 item
+"
+"0","plot(pp_rnn)"

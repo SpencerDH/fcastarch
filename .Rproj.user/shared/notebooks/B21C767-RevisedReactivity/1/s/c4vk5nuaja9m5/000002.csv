@@ -1,0 +1,6 @@
+"0","plot(react_mat[,1]~times, ylim=c(min(react_mat, na.rm=TRUE), max(react_mat, na.rm=TRUE)))
+"
+"2","no non-missing arguments to min; returning Inf"
+"2","no non-missing arguments to max; returning -Inf"
+"2","Error in eval(predvars, data, env) : object 'times' not found
+"

@@ -1,0 +1,9 @@
+"0","```r
+Sresidualsemer<-testS
+Iresidualsemer<-testI
+par(mfrow=c(1,2))
+times<-seq(0, 200, 1/52)
+plot(Sresidualsemer[,3]~times,type='l')
+#for(i in 2:nsims) lines(Sresidualsemer[,i]~times, type='l',col='gray')
+plot(Iresidualsemer[,3]~times, type='l')
+```"

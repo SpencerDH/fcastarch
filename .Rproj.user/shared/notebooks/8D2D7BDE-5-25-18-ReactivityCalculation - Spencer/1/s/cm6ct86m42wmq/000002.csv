@@ -1,0 +1,10 @@
+"0","```r
+#detrend data of the ith simulation
+Sresidualsemer<-matrix(NaN, ncol=nsims, nrow=length.series)
+Iresidualsemer<-matrix(NaN, ncol=nsims, nrow=length.series)
+for(i in 1:nsims){
+  Sresidualsemer[,i] <- get_stats(emer_sims50_pertussis200$alt[\"S\",i,], center_kernel=\"gaussian\", center_trend=\"local_constant\", center_bandwidth=bandwidth, stat_bandwidth=bandwidth)$centered$x 
+  Iresidualsemer[,i] <- get_stats(emer_sims50_pertussis200$alt[\"I\",i,], center_kernel=\"gaussian\", center_trend=\"local_constant\", center_bandwidth=bandwidth, stat_bandwidth=bandwidth)$centered$x 
+#matrix of residuals
+}
+```"

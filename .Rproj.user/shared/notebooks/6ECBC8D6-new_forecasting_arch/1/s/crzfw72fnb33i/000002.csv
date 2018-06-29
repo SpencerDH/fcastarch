@@ -1,0 +1,5 @@
+"0","ptm <- proc.time()
+start <- which(data$YEAR == 2001 & data$WEEK == 40)
+"
+"2","Error in data$YEAR : object of type 'closure' is not subsettable
+"

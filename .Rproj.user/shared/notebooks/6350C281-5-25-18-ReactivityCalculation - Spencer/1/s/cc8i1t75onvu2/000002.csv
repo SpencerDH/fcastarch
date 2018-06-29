@@ -1,0 +1,3 @@
+"0","```r
+plot(emer_sims50_pertussis200$times, emer_sims50_pertussis200$alt[\"I\",1,],type='l')
+```"

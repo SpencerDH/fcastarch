@@ -1,0 +1,5 @@
+"0","```r
+nsims <-3
+bandwidth<-100 
+length.series<- length(emer_sims50_pertussis200$alt[\"S\",1,])
+```"

@@ -1,0 +1,33 @@
+"0","```r
+#reactivity matrix - emergence
+#create an array of residual matrices:
+resid.matrices<-array(NA, c(length.series,2,nsims)) 
+for(i in 1:nsims){
+  resid.matrices[,,i]<-matrix(c(Sresidualsemer[,i], Iresidualsemer[,i]))
+}
+length.series<- length(emer_sims50_pertussis200$alt[\"S\",1,])
+window.size<-round(0.5*length.series)
+stat.emer <- matrix(NaN, ncol=nsims, nrow=length.series)
+for(i in 1:nsims){
+  series<-resid.matrices[,,i]
+  for(j in window.size:length.series){
+    stat.emer[j,i] <- reactivity.fn.changing(series[(j - window.size + 1):j,]) #reactivity
+  }
+}
+```"
+"1","Loading required package: vars
+package 㤼㸱vars㤼㸲 was built under R version 3.4.3Loading required package: MASS
+Loading required package: strucchange
+package 㤼㸱strucchange㤼㸲 was built under R version 3.4.3Loading required package: zoo
+package 㤼㸱zoo㤼㸲 was built under R version 3.4.3
+Attaching package: 㤼㸱zoo㤼㸲
+
+The following objects are masked from 㤼㸱package:base㤼㸲:
+
+    as.Date, as.Date.numeric
+
+Loading required package: sandwich
+package 㤼㸱sandwich㤼㸲 was built under R version 3.4.3Loading required package: urca
+package 㤼㸱urca㤼㸲 was built under R version 3.4.3Loading required package: lmtest
+package 㤼㸱lmtest㤼㸲 was built under R version 3.4.3
+"

@@ -1,0 +1,33 @@
+"0","```r
+sim_test_and_null_emergence_pertussis <- function(N_0 = 1e6, tcrit = 100, R0 = 20, nsim = 100,
+                                        burnin = 0, extrayrs = 10, plot = FALSE,
+                                        eta = 400 / N_0 ) {
+  tstep <- 1 / 52
+  sim_null <- gen_sim_pertussis(R0 = R0, dpdt = 0.00, p_0 = 0.99, tcrit = tcrit,
+                      extrayrs = extrayrs, N_0 = N_0, burninyrs = burnin)
+  out_null <- pomp::simulate(sim_null, nsim = nsim, states = TRUE) #null simulations
+  sim_alt <- gen_sim_pertussis(R0 = R0, p_0 = 0.99, tcrit = tcrit, extrayrs = extrayrs,
+                     stop_at_thresh = TRUE, N_0 = N_0, burninyrs = burnin)
+  out_alt <- pomp::simulate(sim_alt, nsim = nsim, states = TRUE) #critical simulations
+  times <- seq(burnin, tcrit + extrayrs, by = tstep)
+  stopifnot(length(times) == dim(out_alt)[3])
+  list(null = out_null, alt = out_alt, times = times)
+}
+sim_test_and_null_eradication_pertussis <- function(N_0 = 1e6, tcrit = 100, R0 = 20,
+                                          nsim = 100, burnin = 0,
+                                          extrayrs = 10, plot = FALSE,
+                                          eta = 400 / N_0 ) {
+  tstep <- 1 / 52
+  dpdt <- (1 - 1 / R0) / tcrit
+  sim_null <- gen_sim_pertussis(R0 = R0, dpdt = 0, p_0 = 0, tcrit = tcrit,
+                      extrayrs = extrayrs, N_0 = N_0, burninyrs = burnin)
+  out_null <- pomp::simulate(sim_null, nsim = nsim, states = TRUE)
+  sim_alt <- gen_sim_pertussis(R0 = R0, dpdt = dpdt, p_0 = 0, tcrit = tcrit,
+                     extrayrs = extrayrs, stop_at_thresh = FALSE, N_0 = N_0,
+                     burninyrs = burnin)
+  out_alt <- pomp::simulate(sim_alt, nsim = nsim, states = TRUE)
+  times <- seq(burnin, tcrit + extrayrs, by = tstep)
+  stopifnot(length(times) == dim(out_alt)[3])
+  list(null = out_null, alt = out_alt, times = times)
+}
+```"

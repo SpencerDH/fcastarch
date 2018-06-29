@@ -1,0 +1,4 @@
+"0","```r
+plot(erad_sims500_pertussis200$times, erad_sims500_pertussis200$alt[\"I\",1,],type='l')
+for(i in 2:5) lines(erad_sims500_pertussis200$times, erad_sims500_pertussis200$alt[\"I\",i,],type='l', col='gray')
+```"

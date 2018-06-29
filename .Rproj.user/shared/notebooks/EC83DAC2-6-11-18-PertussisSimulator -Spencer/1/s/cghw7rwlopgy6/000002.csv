@@ -1,0 +1,57 @@
+"0","```r
+gen_sim_pertussis <- function(R0 = 17, N_0 = 1e6, eta = 2e-4, tstep = 1 / 52,
+                    tcrit = 100, burninyrs = 0, extrayrs = 0, p_0 = 0, dpdt = 0,
+                    d = 0.02, stop_at_thresh = FALSE, check = FALSE){
+  
+   #parameters relevant for pertussis
+  params <- c(gamma = 365 / 22,  mu = d, d = d, eta = eta, beta = NA,
+              rho = 0, N_0 = N_0, p = p_0) #parameters relevant for pertussis
+  params[\"beta\"] <- with(as.list(params), (gamma + d) * R0)
+  
+  equil <- with(as.list(params), EndemicEquilSIR(beta = beta, eta = eta,
+                                                 gamma = gamma, mu = d, p = p))
+  #equilbirum relevant for pertussis
+  params[\"S_0\"] <- equil$S
+  params[\"I_0\"] <- equil$I
+  params[\"R_0\"] <- 1 - equil$S - equil$I
+  
+  #calculates dp/dt by assuming a time (tcrit) that S(t) = 1/R0  ie at t = tcrit, S = 1/R0 - then solve for dp/dt 
+  if (stop_at_thresh){#if true
+    k1 <- params[\"d\"] * (1 - params[\"p\"])
+    k3 <- -params[\"d\"]
+    S0 <- params[\"S_0\"] / sum(params[\"S_0\"], params[\"I_0\"], params[\"R_0\"])
+    k2 <- (1 / R0 + k1 / k3 - (S0 + k1 / k3) * exp(k3 * tcrit))
+    k2 <- k2 / (exp(k3 * tcrit) / k3 ^ 2 - 1 / k3 ^ 2 - tcrit / k3)
+    dpdt <- -k2 / params[\"d\"] #speed of vaccine uptake
+    if (check) {
+      C1 <- S0 + k1 / k3 + k2 / k3 ^ 2
+      Sstop <- C1 * exp (k3 * tcrit) - k1 / k3 - k2 / k3 ^ 2 -k2 /k3 * tcrit
+      stopifnot(isTRUE(all.equal(Sstop, 1 / R0, check.attributes = FALSE)))
+      sol <- function(t) C1 * exp(k3 * t) - k1 / k3 - k2 / k3 ^ 2 -k2 /k3 * t
+      curve(sol, from=0, to =tcrit)
+      abline(h = 1 / R0, col=2)
+    }
+    if( dpdt > 0) stop(\"Calculated increasing vaccination rate for emergence scenario. Stopping.\")
+  }
+  
+  times <- burninyrs + seq(from = 0, to = tcrit - burninyrs + extrayrs,
+                           by = tstep)
+  eps <- .Machine$double.eps
+  
+  if (dpdt < 0) {
+    tzero <- -params[\"p\"] / dpdt
+    p_t <- c(0, -params[\"p\"] + eps, -params[\"p\"] + eps)
+  } else if (dpdt > 0){
+    tzero <- (1 - params[\"p\"]) / dpdt
+    p_t <- c(0, 1 - params[\"p\"] - eps, 1 - params[\"p\"] - eps)
+  } else {
+    tzero <- 0
+    p_t <- c(0, 0, 0)
+  }
+  
+  covar <- data.frame(gamma_t = 0, mu_t = 0, d_t = 0, eta_t = 0,
+                      beta_t = 0, p_t = p_t, time = c(0, tzero, max(c(tzero, times))))
+  create_simulator(times = times, t0 = 0, transmission = \"frequency-dependent\",
+                   params = params, covar = covar)
+}
+```"

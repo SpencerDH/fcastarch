@@ -1,0 +1,4 @@
+"0","```r
+library(spaero)
+load(\"~/Reactivity/emer-and-erad-50sims-200yrs-pertussis.RData\")
+```"

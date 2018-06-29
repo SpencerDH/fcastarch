@@ -1,0 +1,5 @@
+"0","load(""~/Reactivity/emer-and-erad-50sims-200yrs-pertussis.RData"")
+"
+"2","cannot open compressed file '/Users/spencerhall/Reactivity/emer-and-erad-50sims-200yrs-pertussis.RData', probable reason 'No such file or directory'"
+"2","Error in readChar(con, 5L, useBytes = TRUE) : cannot open the connection
+"

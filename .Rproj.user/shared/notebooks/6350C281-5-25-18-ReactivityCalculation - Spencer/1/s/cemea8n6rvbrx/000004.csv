@@ -1,0 +1,4 @@
+"0","```r
+#for(i in 2:nsims) lines(Sresidualserad[,i]~times, type='l',col='gray')
+plot(Iresiduals.stat.erad[,1]~times,type='l')
+```"

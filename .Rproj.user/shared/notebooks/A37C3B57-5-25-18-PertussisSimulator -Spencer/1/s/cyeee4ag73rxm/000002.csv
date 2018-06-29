@@ -1,0 +1,5 @@
+"0","```r
+emer_sims500_pertussis200 <- sim_test_and_null_emergence_pertussis(N_0 = 1e6, tcrit = 200, R0=17, nsim=500, burnin=0, extrayrs =0, eta = 365 / 1e6) 
+erad_sims500_pertussis200 <- sim_test_and_null_eradication_pertussis(N_0 = 1e6, tcrit = 200, R0=17, nsim=500, burnin=0, extrayrs =0, eta = 365 / 1e6) 
+
+```"

@@ -1,0 +1,23 @@
+{
+    "collab_server" : "",
+    "contents" : "",
+    "created" : 1528218302949.000,
+    "dirty" : false,
+    "encoding" : "UTF-8",
+    "folds" : "",
+    "hash" : "0",
+    "id" : "98024B8A",
+    "lastKnownWriteTime" : 1530194265,
+    "last_content_update" : 1530194265855,
+    "path" : "~/fcastarch/R/ts_cv.R",
+    "project_path" : "R/ts_cv.R",
+    "properties" : {
+        "cursorPosition" : "118,32",
+        "scrollLine" : "110",
+        "tempName" : "Untitled1"
+    },
+    "relative_order" : 2,
+    "source_on_save" : false,
+    "source_window" : "",
+    "type" : "r_source"
+}

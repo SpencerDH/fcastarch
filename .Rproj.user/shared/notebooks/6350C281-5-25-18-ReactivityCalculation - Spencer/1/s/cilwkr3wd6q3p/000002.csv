@@ -1,0 +1,9 @@
+"0","```r
+get_residuals<-function(series, bandw){
+  residuals<-get_stats(series, center_kernel=\"gaussian\", center_trend=\"local_constant\", center_bandwidth=bandw, stat_bandwidth=bandw)$centered$x
+}
+matS<-emer_sims50_pertussis200$alt[\"S\",1:nsims,]
+testS<-apply(matS, 1, get_residuals, bandw=bandwidth)
+matI<-emer_sims50_pertussis200$alt[\"I\",1:nsims,]
+testI<-apply(matI, 1, get_residuals, bandw=bandwidth)
+```"

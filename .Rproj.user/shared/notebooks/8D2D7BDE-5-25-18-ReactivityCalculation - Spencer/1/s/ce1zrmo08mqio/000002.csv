@@ -1,0 +1,8 @@
+"0","```r
+plot(stat.stat.emer[,1]~times, ylim=c(min(stat.stat.emer, na.rm=TRUE), max(stat.stat.emer, na.rm=TRUE)))
+for(i in 2:nsims) lines(stat.stat.emer[,i]~times, type='l',col='gray')
+```"
+"0","```r
+med.reactivity.stat<-apply(stat.stat.emer, 1, median)
+lines(med.reactivity.stat~times, col=2, type='l')
+```"

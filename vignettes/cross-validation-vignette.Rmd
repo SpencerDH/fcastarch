@@ -1,0 +1,39 @@
+---
+title: "Rolling Cross-Validation Vignette"
+author: "Spencer D. Hall"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Vignette Title}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+Just making a basic attempt to see if things work.
+
+```{r}
+
+library(fcastarch)
+library(magrittr)
+sample_data <- c(3586,  3582,  4122,  4248,  5005,  5038,  5276,  4802,
+                 5966,  6371,  7697,  8577,  8842,  8339,  7882,  7858,  
+                 9114,  9551, 10427, 11226, 11901, 11343, 11261,  9322,  8064)
+pred_values <- vector()
+model <- ts_cv(sample_data, 15, "auto.arima", 3, "exp_fixed_k", 1, "none", pred_values)
+print(model)
+
+model_2 <- plot_ts_cv(sample_data, 15, "auto.arima", 3, 
+                      "exp_fixed_k", 1, "none", pred_values)
+
+```
+
+
+
+

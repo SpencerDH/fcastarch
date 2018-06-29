@@ -1,0 +1,9 @@
+{
+    "path" : "~/fcastarch/tests/testthat",
+    "sortOrder" : [
+        {
+            "ascending" : true,
+            "columnIndex" : 2
+        }
+    ]
+}

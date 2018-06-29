@@ -1,0 +1,1 @@
+{"frames":[{"character_number":0,"end_character_number":0,"end_line_number":0,"file":"","func":"which(data$YEAR == 2001 & data$WEEK == 40)","line_number":0}],"message":"Error in data$YEAR : object of type 'closure' is not subsettable\n"}

@@ -1,0 +1,26 @@
+Package: fcastarch
+Type: Package
+Title: Forecasting Architecture for the UGA CEID
+Version: 0.1.0
+Authors@R: person("Spencer", "Hall", email = "sd77hall@gmail.com",
+    role = c("aut", "cre"))
+Maintainer: The package maintainer <sd77hall@gmail.com>
+Description: Offers various error metrics for assessing
+    the performance of time series models for forecasting
+    disease outbreaks.
+License: What license is it under?
+Encoding: UTF-8
+LazyData: true
+Depends:
+    magrittr,
+    dplyr,
+    ggplot2,
+    fpp, 
+    forecast,
+    reshape
+RoxygenNote: 6.0.1
+Suggests: 
+    testthat,
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
